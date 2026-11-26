@@ -1,0 +1,15 @@
+# Entorno virtual
+.venv/
+
+# Credenciales privadas
+.env
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Archivos temporales de pruebas
+.pytest_cache/
+
+# Configuración local del editor
+.vscode/

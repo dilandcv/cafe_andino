@@ -1,0 +1,38 @@
+parte,tarea,esfuerzo,impacto,responsable,revision_humana
+1,Crear base de datos y esquemas,bajo,alto,ambos,si
+1,Crear y configurar warehouses,bajo,alto,ambos,si
+1,Explicar separacion de warehouses y costos,bajo,medio,agente,si
+2,Crear tablas RAW de ventas y clientes,medio,alto,ambos,si
+2,Crear file format y stages,bajo,medio,ambos,si
+2,Validar ventas_1.csv,medio,alto,ambos,si
+2,Cargar ventas_1.csv y registrar rechazos,medio,alto,ambos,si
+2,Corregir fechas y evitar duplicados en ventas_2.csv,alto,alto,ambos,si
+2,Completar precios faltantes en ventas_3.csv,medio,alto,ambos,si
+2,Verificar idempotencia de las cargas,medio,alto,ambos,si
+2,Cargar clientes.csv,bajo,medio,ambos,si
+3,Crear tabla RAW.PEDIDOS,bajo,medio,ambos,si
+3,Crear stage y cargar pedidos_1.json,medio,alto,ambos,si
+3,Transformar JSON mediante FLATTEN,medio,alto,ambos,si
+3,Resolver irregularidades de pedidos,alto,alto,ambos,si
+3,Configurar PIPE_PEDIDOS y cargar pedidos_2.json,alto,alto,ambos,si
+3,Verificar estado e historial del pipe,medio,medio,ambos,si
+4,Crear stream de pedidos,medio,alto,ambos,si
+4,Crear tarea TASK_PEDIDOS_DETALLE,alto,alto,ambos,si
+4,Reemplazar versiones anteriores de pedidos,alto,alto,ambos,si
+4,Crear tabla dinamica RESUMEN_DIARIO,alto,alto,ambos,si
+4,Cargar pedidos_3.json y verificar actualizaciones,medio,alto,ambos,si
+4,Consultar historial de tareas,medio,medio,ambos,si
+4,Suspender tarea y tabla dinamica,bajo,alto,persona,si
+5,Generar historico de cinco millones de filas,alto,alto,ambos,si
+5,Comparar rendimiento y cache de consultas,alto,medio,ambos,si
+5,Comparar tamanos de warehouse,medio,alto,ambos,si
+5,Configurar clustering y comparar microparticiones,alto,alto,ambos,si
+5,Identificar consultas lentas y proponer mejoras,medio,alto,ambos,si
+5,Suspender warehouses,bajo,alto,persona,si
+6,Crear roles de seguridad,medio,alto,persona,si
+6,Asignar privilegios actuales y futuros,alto,alto,persona,si
+6,Crear STAGING.CLIENTES y probar permisos,alto,alto,ambos,si
+6,Implementar masking policy,alto,alto,persona,si
+6,Implementar row access policy,alto,alto,persona,si
+6,Auditar privilegios de los roles,medio,alto,ambos,si
+6,Verificar compatibilidad de la edicion Snowflake,medio,alto,ambos,si
