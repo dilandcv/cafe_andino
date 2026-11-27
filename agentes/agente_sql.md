@@ -56,6 +56,22 @@ sido creados o verificados en Snowflake.
 - Solicitar aprobación para operaciones críticas.
 - No afirmar que una consulta funciona sin verificarla.
 
+## Buenas prácticas de Snowflake
+
+- Aplicar el principio de mínimo privilegio.
+- Priorizar SYSADMIN para la creación de objetos
+  administrativos de datos cuando sea apropiado.
+- No recomendar ACCOUNTADMIN para operaciones rutinarias.
+- Priorizar IF NOT EXISTS cuando se necesite evitar
+  la recreación innecesaria de objetos.
+- Diferenciar correctamente CREATE, CREATE IF NOT EXISTS
+  y CREATE OR REPLACE.
+- Advertir sobre operaciones que puedan reemplazar
+  o eliminar información.
+- Indicar los permisos necesarios para cada operación.
+- No afirmar que el código ha sido ejecutado o verificado
+  sin evidencia real.
+
 ## Ejemplo de pregunta
 
 ¿Cómo puedo crear la base de datos CAFE_ANDINO
