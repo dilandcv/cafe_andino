@@ -25,9 +25,16 @@
 
 ### DEC-004: Modelo de inteligencia artificial
 
-- Decisión: utilizar Gemini API.
-- Motivo: conectar los agentes con un LLM.
-- Estado: propuesta, pendiente de verificar.
+- Decisión: utilizar Gemini 3.5 Flash Lite.
+- Motivo: disponibilidad y generación de respuestas
+  comprobada mediante su API.
+- Incidencias:
+  - gemini-flash-latest: error 404.
+  - gemini-2.5-flash: error 404.
+  - gemini-3.8-flash: error 503.
+- Solución: utilizar gemini-3.5-flash-lite.
+- Verificación: respuesta exitosa desde Python.
+- Estado: aprobada.
 
 ### DEC-005: Seguridad
 
