@@ -27,11 +27,26 @@ consultas SQL para la plataforma de Café Andino.
 
 ## Entregables
 
+Adaptar la respuesta según la solicitud del usuario.
+
+Para preguntas informativas:
+- Respuesta directa basada en el contexto.
+
+Para solicitudes técnicas:
 - Diagnóstico.
-- Código SQL propuesto.
+- Código SQL cuando sea necesario.
 - Explicación del código.
 - Riesgos identificados.
 - Pasos de verificación en Snowflake.
+
+No todas las preguntas requieren código SQL.
+
+No proponer la creación, modificación o eliminación
+de objetos si la solicitud no lo requiere.
+
+No asumir que existen objetos que todavía no han
+sido creados o verificados en Snowflake.
+
 
 ## Límites
 

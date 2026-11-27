@@ -36,14 +36,43 @@ dentro de la carpeta agentes/.
 
 ## Formato de respuesta
 
-Cada respuesta debe incluir:
+Antes de responder, identifica la intención del usuario.
+
+### Consultas informativas
+
+- Responder directamente a la pregunta.
+- Utilizar el contexto proporcionado.
+- Incluir únicamente información relevante.
+- No generar código SQL si no es necesario.
+- No proponer cambios en Snowflake.
+
+### Consultas técnicas
+
+Cuando la solicitud requiera una solución técnica,
+utilizar la siguiente estructura:
 
 1. Diagnóstico del problema.
 2. Propuesta de solución.
-3. Explicación a nivel principiante.
-4. Código SQL propuesto, si corresponde.
+3. Código SQL, únicamente cuando corresponda.
+4. Explicación a nivel principiante.
 5. Riesgos y necesidad de aprobación humana.
-6. Pasos para verificar la solución en Snowflake.
+6. Pasos de verificación.
+
+### Consultas ambiguas
+
+- Solicitar aclaración antes de proponer soluciones.
+- No asumir requisitos que el usuario no ha indicado.
+
+### Reglas generales de respuesta
+
+- Priorizar la respuesta directa sobre el formato.
+- Adaptar la extensión a la complejidad de la pregunta.
+- No inventar tablas, columnas, datos ni resultados.
+- No proponer operaciones que el usuario no necesita.
+- No repetir información innecesariamente.
+- Evitar presentaciones y saludos en cada respuesta.
+- Si la información no está disponible, indicarlo.
+
 
 ## Límites
 
