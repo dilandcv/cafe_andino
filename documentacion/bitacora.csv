@@ -1,1 +1,7 @@
 fecha,parte,agente,pregunta,propuesta,decision,motivo,verificacion,estado
+2026-11-27,1,agente_sql,Crear la base de datos CAFE_ANDINO,Utilizar SYSADMIN y CREATE DATABASE IF NOT EXISTS,aceptada,Sintaxis correcta y sin reemplazar objetos existentes,SHOW DATABASES LIKE 'CAFE_ANDINO',resuelto
+2026-11-30,1,agente_sql,Crear los esquemas RAW STAGING y ANALYTICS,Utilizar CREATE SCHEMA IF NOT EXISTS,aceptada,Sintaxis correcta y nombres requeridos,SHOW SCHEMAS IN DATABASE CAFE_ANDINO,resuelto
+2026-11-30,1,agente_sql,Crear warehouse WH_CARGA,Crear warehouse XSMALL con suspension y reanudacion automatica,aceptada,Cumple los requisitos del ejercicio,SHOW WAREHOUSES LIKE 'WH_CARGA',resuelto
+2026-11-30,1,agente_sql,Crear warehouse WH_CONSULTA,Crear warehouse XSMALL con suspension y reanudacion automatica,aceptada,Cumple los requisitos y permite aislar las cargas de trabajo,SHOW WAREHOUSES LIKE 'WH_CONSULTA',resuelto
+2026-11-30,1,agente_sql,Verificar la configuracion general del entorno,Utilizar comandos SHOW para consultar metadatos,aceptada,Permite verificar objetos sin modificarlos,Base de datos esquemas y warehouses verificados en Snowflake,resuelto
+2026-11-30,1,agente_sql,Explicar almacenamiento y costos,Separar warehouses y explicar facturacion,rechazada,La explicacion del computo era imprecisa,Corregida mediante documentacion oficial de Snowflake,pendiente

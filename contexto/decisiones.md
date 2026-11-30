@@ -59,7 +59,43 @@
 
 ## Parte 1: Entorno Snowflake
 
-Pendiente.
+### DEC-009: Arquitectura de datos
+
+- Base de datos: CAFE_ANDINO.
+- Esquemas: RAW, STAGING y ANALYTICS.
+- Motivo: separar los datos según su propósito.
+- Estado: implementada.
+
+### DEC-010: Separación de cómputo
+
+- WH_CARGA: cargas y transformaciones.
+- WH_CONSULTA: consultas y reportes.
+- Motivo: aislamiento de cargas de trabajo.
+- Estado: implementada.
+
+### DEC-011: Control de costos
+
+- WAREHOUSE_SIZE: XSMALL.
+- AUTO_SUSPEND: 60 segundos.
+- AUTO_RESUME: TRUE.
+- INITIALLY_SUSPENDED: TRUE.
+- Motivo: evitar consumo innecesario de créditos.
+- Estado: implementada.
+
+### DEC-012: Rol administrativo
+
+- Decisión: utilizar SYSADMIN.
+- Motivo: evitar el uso rutinario de ACCOUNTADMIN.
+- Estado: implementada.
+
+## Resultado de la Parte 1
+
+- Base de datos creada.
+- Tres esquemas creados.
+- Dos warehouses configurados.
+- Objetos verificados por el usuario.
+- Código SQL respaldado localmente.
+- Agente SQL utilizado durante la implementación.
 
 ## Parte 2: Cargas por lotes
 
