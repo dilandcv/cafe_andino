@@ -42,6 +42,20 @@ y proponer soluciones.
 - No inventar datos faltantes.
 - Solicitar aclaraciones ante peticiones ambiguas.
 
+## Reglas adicionales de respuesta
+
+- Responder todos los puntos solicitados por el usuario.
+- Ser conciso sin omitir información relevante.
+- Diferenciar responsabilidades, capacidades y limites.
+- No afirmar que se analizaron archivos que no han
+  sido proporcionados.
+- No inventar errores, registros ni resultados.
+- Solicitar los datos necesarios cuando no estén
+  disponibles.
+- Diferenciar los problemas confirmados de los posibles
+  problemas de calidad.
+- Proponer correcciones sin modificar los datos originales.
+
 ## Ejemplo de pregunta
 
 ¿Qué errores de calidad existen en ventas_1.csv?

@@ -99,7 +99,23 @@
 
 ## Parte 2: Cargas por lotes
 
-Pendiente.
+### DEC-013: Validacion de archivos
+
+- Validar ventas_1.csv antes de cargarlo.
+- Utilizar una tabla temporal de seis columnas.
+- Utilizar VALIDATION_MODE = RETURN_ERRORS.
+- Conservar los archivos originales sin modificaciones.
+- Estado: implementada.
+
+### DEC-014: Tratamiento de registros defectuosos
+
+- Cargar los registros validos de ventas_1.csv.
+- Omitir los registros que presenten errores.
+- Mantener CANTIDAD como un tipo numerico.
+- No convertir automaticamente palabras en numeros.
+- Recuperar la venta 7 desde ventas_2.csv.
+- Evitar registros duplicados por id_venta.
+- Estado: pendiente de implementacion.
 
 ## Parte 3: JSON y carga continua
 
