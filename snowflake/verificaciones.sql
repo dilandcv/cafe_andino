@@ -46,3 +46,21 @@ SELECT COUNT(*) AS registros_sin_metadatos
 FROM RAW.VENTAS
 WHERE archivo_origen IS NULL
    OR fecha_carga IS NULL;
+
+
+-- Paso 2.7: Validacion previa de ventas_2.csv
+
+USE ROLE SYSADMIN;
+USE WAREHOUSE WH_CONSULTA;
+USE DATABASE CAFE_ANDINO;
+USE SCHEMA RAW;
+
+SELECT
+    $1 AS id_venta,
+    $2 AS fecha_original,
+    COALESCE(
+        TRY_TO_DATE($2, 'YYYY-MM-DD'),
+        TRY_TO_DATE($2, 'DD/MM/YYYY')
+    ) AS fecha_convertida
+FROM @STG_VENTAS/ventas_2.csv
+(FILE_FORMAT => 'CAFE_ANDINO.RAW.FF_CSV');

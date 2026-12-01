@@ -158,3 +158,52 @@ ON_ERROR = CONTINUE;
 SELECT *
 FROM RAW.VENTAS
 ORDER BY id_venta;
+
+-- Paso 2.7: Carga de ventas_2.csv sin duplicados
+
+USE ROLE SYSADMIN;
+USE WAREHOUSE WH_CARGA;
+USE DATABASE CAFE_ANDINO;
+USE SCHEMA RAW;
+
+MERGE INTO RAW.VENTAS AS target
+USING (
+    SELECT
+        CAST($1 AS INT) AS id_venta,
+        COALESCE(
+            TRY_TO_DATE($2, 'YYYY-MM-DD'),
+            TRY_TO_DATE($2, 'DD/MM/YYYY')
+        ) AS fecha,
+        CAST($3 AS VARCHAR(50)) AS tienda,
+        CAST($4 AS VARCHAR(100)) AS producto,
+        CAST($5 AS INT) AS cantidad,
+        CAST($6 AS NUMBER(10,2)) AS precio_unit,
+        METADATA$FILENAME AS archivo_origen,
+        METADATA$START_SCAN_TIME::TIMESTAMP_NTZ AS fecha_carga
+    FROM @STG_VENTAS/ventas_2.csv
+    (FILE_FORMAT => 'CAFE_ANDINO.RAW.FF_CSV')
+) AS source
+
+ON target.id_venta = source.id_venta
+
+WHEN NOT MATCHED THEN
+    INSERT (
+        id_venta,
+        fecha,
+        tienda,
+        producto,
+        cantidad,
+        precio_unit,
+        archivo_origen,
+        fecha_carga
+    )
+    VALUES (
+        source.id_venta,
+        source.fecha,
+        source.tienda,
+        source.producto,
+        source.cantidad,
+        source.precio_unit,
+        source.archivo_origen,
+        source.fecha_carga
+    );
