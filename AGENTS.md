@@ -30,6 +30,7 @@ Consultar los siguientes archivos antes de responder:
 - contexto/negocio.md
 - contexto/glosario.md
 - contexto/decisiones.md
+- contexto/estructura_snowflake.md
 
 Consultar también la ficha del agente correspondiente
 dentro de la carpeta agentes/.

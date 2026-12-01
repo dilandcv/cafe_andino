@@ -120,3 +120,41 @@ FROM RAW.VENTAS;
 
 SELECT COUNT(*) AS total_registros
 FROM RAW.TMP_VENTAS_VALIDACION;
+
+-- Paso 2.6: Carga de registros validos de ventas_1.csv
+
+USE ROLE SYSADMIN;
+USE WAREHOUSE WH_CARGA;
+USE DATABASE CAFE_ANDINO;
+USE SCHEMA RAW;
+
+COPY INTO RAW.VENTAS (
+    id_venta,
+    fecha,
+    tienda,
+    producto,
+    cantidad,
+    precio_unit,
+    archivo_origen,
+    fecha_carga
+)
+FROM (
+    SELECT
+        $1,
+        $2,
+        $3,
+        $4,
+        $5,
+        $6,
+        METADATA$FILENAME,
+        METADATA$START_SCAN_TIME
+    FROM @CAFE_ANDINO.RAW.STG_VENTAS
+)
+FILES = ('ventas_1.csv')
+FILE_FORMAT = (FORMAT_NAME = 'CAFE_ANDINO.RAW.FF_CSV')
+ON_ERROR = CONTINUE;
+
+--visualizar todas las ventas 
+SELECT *
+FROM RAW.VENTAS
+ORDER BY id_venta;

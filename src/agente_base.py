@@ -15,6 +15,7 @@ def cargar_contexto():
     negocio = leer_archivo("contexto/negocio.md")
     glosario = leer_archivo("contexto/glosario.md")
     decisiones = leer_archivo("contexto/decisiones.md")
+    estructura = leer_archivo("contexto/estructura_snowflake.md")
 
     contexto = f"""
     INSTRUCCIONES GENERALES:
@@ -28,6 +29,9 @@ def cargar_contexto():
 
     DECISIONES TECNICAS:
     {decisiones}
+
+    ESTRUCTURA DE SNOWFLAKE:
+    {estructura}
     """
 
     return contexto

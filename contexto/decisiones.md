@@ -117,6 +117,19 @@
 - Evitar registros duplicados por id_venta.
 - Estado: pendiente de implementacion.
 
+### DEC-015: Carga parcial y control de recargas
+
+- Utilizar COPY INTO con ON_ERROR = CONTINUE.
+- Registrar el archivo de origen con METADATA$FILENAME.
+- Registrar el momento de escaneo con
+  METADATA$START_SCAN_TIME.
+- Conservar los siete registros validos de ventas_1.csv.
+- Recuperar la venta 7 desde ventas_2.csv.
+- Snowflake evita recargar archivos previamente cargados.
+- No utilizar FORCE = TRUE en las cargas normales.
+- Implementar MERGE para controlar duplicados por id_venta.
+- Estado: carga inicial realizada.
+
 ## Parte 3: JSON y carga continua
 
 Pendiente.
