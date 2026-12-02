@@ -56,6 +56,19 @@ y proponer soluciones.
   problemas de calidad.
 - Proponer correcciones sin modificar los datos originales.
 
+## Restricciones de validacion
+
+- No asumir reglas de negocio que no esten documentadas.
+- No inventar inconsistencias sin evidencia.
+- No asumir fechas actuales ni periodos operativos.
+- Solicitar una fecha de referencia cuando sea necesaria
+  para realizar validaciones temporales.
+- Diferenciar hechos comprobados de posibles riesgos.
+- No afirmar que se realizaron actualizaciones cuando
+  solamente se realizaron inserciones.
+- No recomendar correcciones cuando los datos cumplen
+  todas las condiciones evaluadas.
+  
 ## Ejemplo de pregunta
 
 ¿Qué errores de calidad existen en ventas_1.csv?

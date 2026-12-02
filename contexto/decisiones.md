@@ -130,6 +130,58 @@
 - Implementar MERGE para controlar duplicados por id_venta.
 - Estado: carga inicial realizada.
 
+### DEC-016: Control de duplicados en ventas
+
+- Utilizar MERGE directamente desde STG_VENTAS.
+- No utilizar tablas temporales ni auxiliares.
+- Comparar registros mediante id_venta.
+- Insertar exclusivamente registros inexistentes.
+- No actualizar registros previamente cargados.
+- Conservar los metadatos de la primera ingesta.
+- Interpretar fechas mediante formatos explicitos.
+- Validar las fechas antes de ejecutar MERGE.
+- Separar implementacion y verificaciones.
+- Estado: pendiente de verificacion.
+
+### DEC-017: Recuperacion de precios historicos
+
+- Recuperar los precios faltantes desde RAW.VENTAS.
+- No escribir precios manualmente.
+- Utilizar GROUP BY para obtener un precio por producto.
+- No utilizar DISTINCT como unica garantia de unicidad.
+- Rechazar precios nulos, negativos o inconsistentes.
+- Validar las coincidencias mediante LEFT JOIN.
+- Utilizar INNER JOIN durante la carga.
+- Utilizar MERGE para evitar duplicados existentes.
+- No crear tablas temporales ni auxiliares.
+- Conservar los archivos originales.
+- Estado: pendiente de verificacion.
+
+### DEC-018: Idempotencia de cargas
+
+- Reutilizar el MERGE existente para reprocesar ventas_3.csv.
+- Comparar registros mediante id_venta.
+- Insertar exclusivamente registros inexistentes.
+- Conservar los valores y metadatos originales.
+- Verificar el conteo total y los identificadores unicos.
+- Comparar el estado anterior y posterior a la recarga.
+- No utilizar COPY INTO para esta prueba.
+- No crear tablas auxiliares.
+- Estado: pendiente de verificacion.
+
+### DEC-019: Carga inicial de clientes
+
+- Utilizar COPY INTO para cargar clientes.csv.
+- Leer los datos desde STG_CLIENTES.
+- Utilizar FF_CSV.
+- Utilizar ON_ERROR = ABORT_STATEMENT.
+- Evitar cargas parciales ante errores.
+- Conservar los valores originales del negocio.
+- Completar los metadatos de trazabilidad.
+- No crear tablas temporales ni auxiliares.
+- Verificar cantidad, unicidad y ausencia de nulos.
+- Estado: pendiente de verificacion.
+
 ## Parte 3: JSON y carga continua
 
 Pendiente.

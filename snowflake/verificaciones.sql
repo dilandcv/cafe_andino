@@ -64,3 +64,9 @@ SELECT
     ) AS fecha_convertida
 FROM @STG_VENTAS/ventas_2.csv
 (FILE_FORMAT => 'CAFE_ANDINO.RAW.FF_CSV');
+
+SELECT
+    COUNT(*) AS total_ventas,
+    COUNT(DISTINCT id_venta) AS ventas_unicas
+FROM RAW.VENTAS;
+
