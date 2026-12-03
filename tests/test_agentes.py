@@ -174,6 +174,20 @@ def test_configuracion_incompleta_no_inicia_cliente(monkeypatch, variable):
     cliente.assert_not_called()
 
 
+def test_crear_cliente_configura_el_timeout_del_sdk(monkeypatch):
+    monkeypatch.setattr(llm, "load_dotenv", Mock())
+    monkeypatch.setenv("GEMINI_API_KEY", "clave-simulada")
+    monkeypatch.setenv("GEMINI_MODEL", "modelo-simulado")
+    constructor = Mock()
+    monkeypatch.setattr(llm.genai, "Client", constructor)
+
+    cliente, modelo = llm.crear_cliente()
+
+    assert cliente is constructor.return_value
+    assert modelo == "modelo-simulado"
+    assert constructor.call_args.kwargs["http_options"].timeout == 30_000
+
+
 @pytest.mark.parametrize("respuesta", [None, "", "   ", 7])
 def test_respuesta_invalida(monkeypatch, respuesta):
     proveedor = Mock(return_value=SimpleNamespace(text=respuesta))

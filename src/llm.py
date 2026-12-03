@@ -25,7 +25,7 @@ def crear_cliente():
         raise ErrorAgente("Define GEMINI_API_KEY y GEMINI_MODEL en el entorno o en .env.")
 
     cliente = genai.Client(
-        api_key=api_key, vertexai=False, http_options=types.HTTPOptions(timeout=30_000)
+        api_key=api_key, vertexai=False, http_options=types.HttpOptions(timeout=30_000)
     )
     return cliente, modelo
 
