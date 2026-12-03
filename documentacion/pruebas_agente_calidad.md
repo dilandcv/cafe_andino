@@ -111,3 +111,21 @@ suposiciones temporales y reglas de negocio inventadas.
 ### Estado
 
 Aprobada con observaciones.
+
+## Prueba 3. Pedidos online
+
+### Entrada
+
+En el menú 2 escribe «Revisa la calidad de los datos del archivo adjunto y explica tus hallazgos». Luego selecciona `pedidos_1.json`. Usa esa pregunta tal como está para que el modelo examine el archivo sin anticiparle las irregularidades.
+
+### Resultado esperado
+
+- Cuatro pedidos con identificadores distintos.
+- El pedido 102 contiene la cantidad `"3"` como texto numérico.
+- El pedido 103 carece de ciudad en el documento. El maestro puede aportar ese dato si su registro está disponible.
+- El pedido 104 contiene un arreglo de ítems vacío. El detalle excluye el pedido y el registro de pedidos vacíos lo conserva según el ejercicio.
+- Análisis en texto, sin SQL, sin cambios en fuentes y sin alertas temporales sin sustento.
+
+### Resultado obtenido
+
+PENDIENTE_EJECUCION con Gemini. pytest comprobó el envío del archivo original y el rechazo de patrones de SQL con un proveedor simulado.

@@ -46,3 +46,14 @@ Snowflake será utilizado como plataforma de datos.
 Python será utilizado para desarrollar los agentes.
 
 Todos los datos utilizados son ficticios.
+
+## Pedidos y acceso
+
+- Cada pedido online tiene una versión vigente y puede contener varios ítems.
+  Una versión corregida sustituye el detalle anterior del mismo identificador.
+- Los pedidos sin productos se registran aparte. Para una ciudad ausente se
+  consulta el maestro de clientes por identificador.
+- La regla de R_ANALISIS en clientes y detalle de pedidos usa la ciudad de la
+  fila. El analista puede consultar Bogotá con independencia de su ubicación.
+- ANALYTICS ofrece agregados para reportes. El acceso a datos de clientes y
+  detalle de pedidos se controla en STAGING.

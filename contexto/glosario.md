@@ -91,3 +91,31 @@ de una columna según las condiciones de acceso.
 
 Política que controla qué filas puede consultar
 un usuario según las condiciones establecidas.
+
+
+## Offset del stream
+
+Punto desde el cual Snowflake identifica cambios. Una consulta de lectura no
+lo mueve. Una transacción de escritura que usa el stream lo avanza al confirmar.
+
+## Caché de resultados y caché del warehouse
+
+Snowflake puede volver a entregar un resultado persistido compatible. Un
+warehouse activo también puede servir parte de los datos escaneados desde su
+disco local. La suspensión descarta este segundo caché.
+
+## Micropartición y clustering
+
+Snowflake almacena datos en microparticiones. Un filtro puede omitir grupos
+incompatibles con sus rangos. Una clave de clustering organiza esos rangos
+y puede tener un costo de mantenimiento.
+
+## Query ID y Query Profile
+
+El ID identifica una ejecución concreta. Query Profile muestra operadores y
+métricas como las particiones escaneadas y el trabajo de cada operador.
+
+## Vista segura
+
+Vista que restringe la exposición de su definición y puede publicar
+columnas y filas seleccionadas sin otorgar acceso directo a la tabla base.

@@ -92,3 +92,16 @@ utilizar la siguiente estructura:
 
 Responder en español, utilizando explicaciones claras
 y adecuadas para un estudiante principiante.
+
+## Operación del menú de agentes
+
+- Python lee los cuatro archivos de contexto y las fichas locales autorizadas.
+- El agente de calidad usa únicamente datos proporcionados o archivos
+  versionados de datos/ seleccionados por el usuario. Su respuesta es textual.
+- El coordinador separa asuntos, llama a especialistas autorizados y consolida
+  sus respuestas. Una propuesta del modelo no concede aprobación.
+- Una persona aplica y verifica en Snowflake cualquier cambio sobre datos,
+  objetos, privilegios, políticas, tareas, warehouses o clustering.
+- Para los agentes de la aplicación, las fuentes de contexto son de solo
+  lectura. El proyecto documenta los objetos previstos y distingue su estado
+  local del estado confirmado en la cuenta.

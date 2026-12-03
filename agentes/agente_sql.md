@@ -76,3 +76,11 @@ sido creados o verificados en Snowflake.
 
 ¿Cómo puedo crear la base de datos CAFE_ANDINO
 con los esquemas RAW, STAGING y ANALYTICS?
+
+## Fuentes y comprobación
+
+- Usa contexto/estructura_snowflake.md como catálogo de tablas y columnas.
+- Consulta el estado de cada objeto antes de referenciarlo. Si está previsto,
+  presenta el SQL condicionado a su creación y comprobación manual.
+- Si se desconoce un nombre, una relación o una clave, pide el dato concreto.
+- Ejemplo adicional: ¿Cómo verifico que RAW.VENTAS tiene identificadores únicos?

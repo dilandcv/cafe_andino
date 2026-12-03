@@ -46,3 +46,9 @@
 - Calificación: 10/10.
 
 - Estado: aprobada.
+
+## Regresión local
+
+pytest comprueba que el agente recibe el catálogo y la ficha autorizados y
+entrega su propuesta como texto sin herramientas. El catálogo ampliado sigue
+pendiente de comprobación en la cuenta para las partes 3 a 6.

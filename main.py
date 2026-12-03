@@ -1,36 +1,46 @@
-from src.agente_base import ejecutar_agente
-from google.genai import errors
+"""Menú de terminal de Café Andino."""
 
-print("=== SISTEMA MULTIAGENTE CAFE ANDINO ===")
+from src.agente_base import COORDINADOR, ESPECIALISTAS, ejecutar_agente
+from src.llm import ErrorAgente
 
-print("\nAgentes disponibles:")
-print("1. Agente SQL")
-print("2. Agente de calidad")
 
-opcion = input("\nSelecciona un agente: ")
+OPCIONES = dict(zip(
+    ("1", "2", "3", "4", "5"),
+    (*ESPECIALISTAS, COORDINADOR),
+))
 
-if opcion == "1":
-    nombre_agente = "agente_sql"
 
-elif opcion == "2":
-    nombre_agente = "agente_calidad"
+def main():
+    print("=== Sistema multiagente Café Andino ===")
+    while True:
+        print("\n1. SQL\n2. Calidad\n3. Seguridad\n4. Rendimiento\n5. Coordinador\n0. Salir")
+        try:
+            opcion = input("\nSelecciona una opción: ").strip()
+            if opcion == "0":
+                return
+            if opcion not in OPCIONES:
+                print("Opción no válida.")
+                continue
 
-else:
-    print("Opcion no valida")
-    exit()
+            pregunta = input("Escribe tu pregunta: ").strip()
+            if not pregunta:
+                print("Escribe una pregunta para continuar.")
+                continue
 
-pregunta = input("\nEscribe tu pregunta: ")
+            agente = OPCIONES[opcion]
+            archivo = None
+            if agente == "agente_calidad":
+                archivo = input("CSV o JSON de datos/ (Enter para omitir): ").strip()
+            respuesta = ejecutar_agente(agente, pregunta, archivo)
+            print(f"\nRespuesta de {agente}\n{respuesta}")
+        except ErrorAgente as error:
+            print(f"\n{error}")
+        except (OSError, UnicodeError):
+            print("\nNo se pudo leer un archivo local del proyecto.")
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
 
-try:
-    respuesta = ejecutar_agente(
-        nombre_agente,
-        pregunta
-    )
 
-    print(f"\nRespuesta de {nombre_agente}:")
-    print(respuesta)
-
-except errors.APIError as error:
-    print("\nError de la API:")
-    print(f"Codigo: {error.code}")
-    print(f"Mensaje: {error.message}")
+if __name__ == "__main__":
+    main()

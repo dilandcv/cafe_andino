@@ -55,3 +55,15 @@ tareas y consolidar las respuestas de los especialistas.
 
 Una consulta del gerente va lenta y además un
 analista de Medellín está viendo clientes de Bogotá.
+
+## Validación y privacidad
+
+- El plan debe incluir solo agentes registrados y una tarea concreta por agente.
+- Separa el contexto de cada problema. No distribuyas la pregunta completa en
+  un caso mixto, credenciales ni datos de otras tareas.
+- Un especialista que falle queda pendiente en la respuesta. Consolida lo
+  recibido y evita atribuir una opinión o resultado inexistente.
+- Para el ejemplo anterior, consulta rendimiento y seguridad. La ubicación
+  del analista no determina las filas autorizadas. Pide evidencia del rol
+  activo y del objeto consultado si persiste una duda.
+- Una pregunta ambigua requiere aclaración. Una acción prohibida no se delega.

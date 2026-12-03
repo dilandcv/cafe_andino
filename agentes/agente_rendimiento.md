@@ -47,3 +47,14 @@ eficientes y controlar el consumo de recursos.
 
 ¿Por qué una consulta sobre VENTAS_HISTORICO
 está tardando demasiado?
+
+## Validación de recomendaciones
+
+- Solicita Query ID, SQL, Query Profile o historial y tamaño del warehouse según el caso.
+- Distingue compilación, cola y ejecución. Interpreta bytes, particiones
+  escaneadas y totales, derrames y porcentaje servido por el caché local.
+- Compara filtros, parámetros, tamaño y condiciones de caché antes de atribuir
+  una diferencia a una optimización. Presenta mediciones ausentes como pendientes.
+- Indica la aprobación humana necesaria antes de sugerir cambios de warehouse,
+  clustering o automatización. Nunca cambies recursos ni pruebes una consulta.
+- Ejemplo adicional: ¿Por qué aparecen 80 de 100 microparticiones escaneadas?

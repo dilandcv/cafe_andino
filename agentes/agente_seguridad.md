@@ -47,3 +47,14 @@ recomendaciones de seguridad.
 
 ¿Cómo puedo impedir que R_ANALISIS consulte
 las tablas del esquema RAW?
+
+## Validación de accesos
+
+- Comprueba el rol activo, los roles secundarios, los permisos heredados y los
+  roles asignados a PUBLIC antes de diagnosticar un acceso indebido.
+- La regla de R_ANALISIS se basa en la ciudad de la fila. Un analista de
+  Medellín puede ver clientes de Bogotá si utiliza ese rol.
+- Cita el objeto, el privilegio y la política aplicable. Si falta evidencia,
+  pide el resultado de la auditoría o un Query ID, sin solicitar secretos.
+- Toda aplicación o desvinculación de políticas, grant o revocación requiere
+  aprobación humana. Las propuestas de SQL son material para revisión.

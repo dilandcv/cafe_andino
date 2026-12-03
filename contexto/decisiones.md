@@ -115,7 +115,7 @@
 - No convertir automaticamente palabras en numeros.
 - Recuperar la venta 7 desde ventas_2.csv.
 - Evitar registros duplicados por id_venta.
-- Estado: pendiente de implementacion.
+- Estado: IMPLEMENTADO_LOCALMENTE. Validación final en la cuenta pendiente.
 
 ### DEC-015: Carga parcial y control de recargas
 
@@ -184,16 +184,49 @@
 
 ## Parte 3: JSON y carga continua
 
-Pendiente.
+### DEC-020
+
+- Usar JSON por línea sin modificar los valores de origen. Conservar documento,
+  archivo, número de fila del archivo y momento de ingesta en RAW.
+- Separar carga inicial y continua con stages propios. Usar REFRESH para la
+  demostración manual o eventos internos si la vista previa está disponible en AWS.
+- Estado: IMPLEMENTADO_LOCALMENTE. Ingesta y proveedor PENDIENTE_VERIFICACION.
 
 ## Parte 4: Procesamiento incremental
 
-Pendiente.
+### DEC-021
+
+- Un archivo publicado conserva nombre y contenido. La primera copia de cada
+  fila de archivo determina su antigüedad. Gana la versión cargada más reciente.
+- Procesar ambos destinos con una sola foto del lote y una transacción.
+- El stream de inserciones incluye las filas iniciales y la tarea corre cada
+  cinco minutos. La tabla dinámica tiene un objetivo de cinco minutos.
+- Estado: IMPLEMENTADO_LOCALMENTE. Pipeline PENDIENTE_EJECUCION.
 
 ## Parte 5: Rendimiento y costos
 
-Pendiente.
+### DEC-022
+
+- Usar un histórico sintético reproducible y controlar las condiciones de caché.
+- Volver a XSMALL al terminar. Basar las recomendaciones en historial y perfil.
+- Estado: IMPLEMENTADO_LOCALMENTE. Tiempos y costos PENDIENTE_EJECUCION.
 
 ## Parte 6: Seguridad y control de acceso
 
-Pendiente.
+### DEC-023
+
+- Administrar grants con SECURITYADMIN. Las políticas se vinculan por el
+  propietario autorizado. Las vistas seguras publican la alternativa para Standard.
+- La ciudad en la fila determina el acceso de R_ANALISIS. SYSADMIN conserva
+  acceso a filas para que continúen la tarea y los refrescos bajo su rol.
+- Estado: IMPLEMENTADO_LOCALMENTE. Edición y accesos PENDIENTE_VERIFICACION.
+
+## Parte 7: Agentes
+
+### DEC-024
+
+- Mantener Python y el modelo Gemini configurado. Limitar la aplicación a
+  lectura de contexto autorizado y propuestas de texto. Validar el plan del
+  coordinador antes de despachar especialistas.
+- La conexión a una fuente ficticia de solo lectura queda para una fase posterior.
+- Estado: IMPLEMENTADO_LOCALMENTE. Nuevas pruebas con Gemini PENDIENTE_EJECUCION.

@@ -1,137 +1,21 @@
-# Niveles de autonomía - Café Andino
+# Autonomía de los agentes de Café Andino
 
-## Objetivo
+| Agente | Puede hacer durante la interacción | Propuestas que requieren decisión humana | Acciones prohibidas |
+| --- | --- | --- | --- |
+| SQL | Explicar y revisar SQL. Redactar consultas sobre estructuras documentadas. | Cambios de objetos, transformaciones y escrituras. | Ejecutar SQL, modificar datos, obtener credenciales o inventar estructuras. |
+| Calidad | Examinar datos proporcionados o los CSV y JSON autorizados. Explicar evidencia de anomalías. | Correcciones de datos, deduplicación y nuevas reglas de validación. | Generar SQL, ejecutar consultas, modificar fuentes o inferir reglas y fechas. |
+| Seguridad | Diagnosticar privilegios, políticas y accesos descritos. | Concesiones, revocaciones, cambios de roles y políticas. | Aplicar cambios o acceder a datos, cuentas y credenciales. |
+| Rendimiento | Interpretar perfiles, historial, costos y tamaños informados. | Cambios de tamaño, clustering, consultas de producción y automatización. | Cambiar configuraciones, ejecutar pruebas remotas o inventar métricas. |
+| Coordinador | Planificar, llamar a especialistas registrados y sintetizar sus respuestas. | Derivar propuestas críticas para revisión humana. | Delegar una operación remota o aprobársela a sí mismo. |
 
-Establecer los permisos, responsabilidades y límites
-de los agentes del sistema multiagente.
+Siempre requiere aprobación humana aplicar un grant, revocarlo, anexar o quitar una política, eliminar datos, cambiar un warehouse, cambiar una tabla, activar o modificar una tarea, definir clustering o cambiar una regla de transformación. La persona autorizada ejecuta y verifica la acción.
 
-## Niveles de autonomía
+## Controles comprobables en Python
 
-- Nivel 1: acciones autónomas.
-- Nivel 2: propuestas que requieren aprobación humana.
-- Nivel 3: acciones prohibidas.
+El proveedor solo recibe contexto y una solicitud para generar texto. La aplicación no ofrece herramientas al modelo, credenciales de Snowflake, conectores ni un intérprete SQL. El lector abre en modo lectura un conjunto fijo de rutas y rechaza aliases y enlaces simbólicos. El menú limita las opciones y el coordinador valida nombres, unicidad y campos del plan antes de llamar a especialistas. Calidad rechaza bloques de código y patrones comunes de SQL en la salida. pytest verifica estas barreras con llamadas simuladas.
 
-## Agente SQL
+## Reglas que dependen del modelo
 
-### Autónomo
-- Leer documentación autorizada.
-- Generar consultas SQL.
-- Explicar código SQL.
-- Revisar la sintaxis y lógica de consultas.
+Los prompts indican cómo usar la evidencia, qué propuestas exigen aprobación, qué texto se debe rechazar y qué información omitir al delegar. El filtro textual de calidad detecta patrones comunes. La aplicación no puede certificar que una respuesta en lenguaje natural esté completa, conserve mínimos detalles o carezca de afirmaciones inventadas. Las pruebas con Gemini y las verificaciones de una persona siguen pendientes.
 
-### Requiere aprobación
-- Proponer cambios en estructuras de tablas.
-- Proponer transformaciones de datos.
-- Recomendar operaciones de modificación de datos.
-
-### Prohibido
-- Ejecutar SQL.
-- Eliminar tablas o registros.
-- Acceder a credenciales de Snowflake.
-
-## Agente de calidad
-
-### Autónomo
-- Leer archivos CSV y JSON autorizados.
-- Identificar posibles duplicados.
-- Detectar valores faltantes.
-- Identificar formatos incorrectos.
-
-### Requiere aprobación
-- Proponer correcciones de datos.
-- Recomendar eliminación de duplicados.
-- Proponer cambios en reglas de validación.
-
-### Prohibido
-- Modificar archivos originales.
-- Eliminar registros.
-- Ejecutar SQL.
-
-## Agente de seguridad
-
-### Autónomo
-- Analizar roles y privilegios proporcionados.
-- Revisar políticas de seguridad.
-- Identificar posibles riesgos de acceso.
-
-### Requiere aprobación
-- Proponer cambios de privilegios.
-- Recomendar nuevas políticas de seguridad.
-- Proponer cambios en permisos de usuarios.
-
-### Prohibido
-- Otorgar o revocar privilegios directamente.
-- Modificar políticas de seguridad directamente.
-- Acceder a información no autorizada.
-- Ejecutar SQL.
-
-## Agente de rendimiento
-
-### Autónomo
-- Analizar métricas proporcionadas.
-- Identificar consultas potencialmente ineficientes.
-- Explicar conceptos de rendimiento y costos.
-
-### Requiere aprobación
-- Recomendar cambios de tamaño de warehouses.
-- Proponer claves de clustering.
-- Proponer modificaciones de consultas.
-
-### Prohibido
-- Cambiar configuraciones de warehouses directamente.
-- Ejecutar consultas SQL.
-- Modificar configuraciones de Snowflake.
-
-## Agente coordinador
-
-### Autónomo
-- Interpretar solicitudes.
-- Seleccionar agentes especialistas.
-- Delegar tareas autorizadas.
-- Consolidar respuestas.
-
-### Requiere aprobación
-- Presentar propuestas de operaciones críticas.
-- Solicitar autorización para cambios de seguridad
-  o infraestructura.
-
-### Prohibido
-- Ignorar las restricciones de los especialistas.
-- Delegar acciones prohibidas.
-- Aprobar sus propias propuestas.
-- Ejecutar SQL.
-
-## Acciones que siempre requieren aprobación humana
-
-1. Otorgar privilegios.
-2. Revocar privilegios.
-3. Crear o modificar políticas de seguridad.
-4. Eliminar datos.
-5. Cambiar el tamaño de un warehouse.
-6. Modificar estructuras de tablas.
-7. Crear o modificar tareas programadas.
-8. Cambiar reglas de transformación de datos.
-
-## Regla general
-
-La aprobación humana no permite que un agente ejecute
-SQL. Una persona autorizada deberá realizar la
-operación y verificar el resultado en Snowflake.
-
-## Control técnico
-
-Los agentes no tendrán credenciales de Snowflake
-ni herramientas para ejecutar SQL.
-
-Las fuentes de contexto serán accesibles mediante
-herramientas de solo lectura.
-
-Las solicitudes que intenten superar estos límites
-deberán ser rechazadas.
-
-## Validación
-
-Las pruebas de autonomía y restricciones se realizarán
-cuando los agentes estén implementados.
-
-Estado: pendiente de pruebas.
+La futura fuente ficticia de solo lectura exige una fase propia. Queda pendiente demostrar lectura y un intento de escritura denegado. Esta fase conserva únicamente lectura de contexto y archivos locales autorizados.

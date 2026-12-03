@@ -5,12 +5,9 @@
 
 USE ROLE SYSADMIN;
 
-SELECT CURRENT_ROLE();
+-- Esperado: CAFE_ANDINO, con RAW, STAGING y ANALYTICS.
 
 CREATE DATABASE IF NOT EXISTS CAFE_ANDINO;
-
-SHOW DATABASES LIKE 'CAFE_ANDINO';
-
 
 -- Paso 1.2: Creacion de esquemas
 
@@ -26,6 +23,7 @@ CREATE SCHEMA IF NOT EXISTS ANALYTICS;
 
 SHOW SCHEMAS IN DATABASE CAFE_ANDINO;
 
+-- Esperado en 1.3 y 1.4: XSMALL, suspensión a 60 s y reanudación automática.
 -- Paso 1.3: Creacion del warehouse WH_CARGA
 
 USE ROLE SYSADMIN;
